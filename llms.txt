@@ -44,6 +44,7 @@ Oussema Bouchahwa is a computer engineering student (IPSAS Sfax), full-stack dev
 ## Projects
 
 - [Nizam](https://github.com/OussEmabouchahwa/life-app): Flutter daily planner that works offline.
+- Doctor's office assistant (demo, no public link): a chat assistant built on Claude that books appointments in Derja, French or Arabic, sends the doctor a morning summary and urgent alerts. A web demo with example patients, not connected to WhatsApp.
 - [Gmail AI Assistant](https://github.com/OussEmabouchahwa/Gmail-AI-Assistant): Apps Script and Gemini agent that sends a morning email digest on Telegram.
 - [Marlow & Reed](https://e-comerce-ten-rust.vercel.app): footwear store.
 - [Weather bot](https://github.com/OussEmabouchahwa/weather_bot.py): scheduled forecast posted to Telegram.
