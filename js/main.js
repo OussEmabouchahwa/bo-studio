@@ -64,6 +64,18 @@
     reels.concat(show).forEach(function(el){away.observe(el)});
   }
 
+  /* AI agents: one step of the demo at a time; arrow keys move between the steps */
+  var agTabs=[].slice.call(document.querySelectorAll('.ag-tabs [role="tab"]'));
+  function agShow(i){agTabs.forEach(function(b,k){var on=k===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on})}
+  agTabs.forEach(function(b,i){
+    b.addEventListener('click',function(){agShow(i)});
+    b.addEventListener('keydown',function(e){
+      var step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!step)return;
+      e.preventDefault();var n=(i+step+agTabs.length)%agTabs.length;agShow(n);agTabs[n].focus();
+    });
+  });
+  if(agTabs.length)agShow(0);
+
   /* the quote ticket */
   var R={en:'2 rounds of changes',fr:'2 allers-retours de retouches'},V={en:'Vercel hosting set up',fr:'Mise en ligne Vercel'},Dm={en:'Demo before the balance',fr:'Démo avant le solde'},Q={en:'Date in the quote',fr:'Date dans le devis'};
   var D={

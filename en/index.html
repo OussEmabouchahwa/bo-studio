@@ -46,6 +46,7 @@
         </div>
       </div>
       <nav aria-label="Sections">
+        <a href="#agents"><span lang="en">AI agents</span><span lang="fr">Agents IA</span></a>
         <a href="#edits"><span lang="en">Reels</span><span lang="fr">Reels</span></a>
         <a href="#services">Services</a>
         <a href="#work"><span lang="en">Projects</span><span lang="fr">Projets</span></a>
@@ -62,6 +63,84 @@
 </header>
 
 <main>
+<section class="agents night" id="agents" aria-labelledby="ag-h">
+  <div class="head">
+    <h2 id="ag-h" data-reveal><span lang="en">AI agents that handle the messages</span><span lang="fr">Des agents IA qui gèrent les messages</span></h2>
+    <p data-reveal style="--d:.1s"><span lang="en">Two I built: a WhatsApp front desk for a medical practice, as a demo, and an assistant that sorts Gmail.</span><span lang="fr">J'en ai construit deux : un accueil WhatsApp pour cabinet médical, en démo, et un assistant qui trie Gmail.</span></p>
+  </div>
+
+  <div class="ag-tour">
+    <div class="ag-intro">
+      <span class="ag-state"><span lang="en">Demo</span><span lang="fr">Démo</span></span>
+      <h3><span lang="en">A WhatsApp assistant for a medical practice</span><span lang="fr">Un assistant WhatsApp pour cabinet médical</span></h3>
+      <p><span lang="en">Made to answer patients in Tunisian Derja, French or Arabic, by text or voice note, and to keep the agenda up to date.</span><span lang="fr">Conçu pour répondre aux patients en derja tunisienne, en français ou en arabe, à l'écrit ou en vocal, et pour tenir l'agenda à jour.</span></p>
+      <div class="ag-tabs" role="tablist" aria-label="Demo steps" data-fr-label="Étapes de la démo">
+        <button type="button" role="tab" id="ag-t1" aria-controls="ag-p1" aria-selected="true"><span lang="en">Booking</span><span lang="fr">Prise de rendez-vous</span></button>
+        <button type="button" role="tab" id="ag-t2" aria-controls="ag-p2" aria-selected="false"><span lang="en">Reminders</span><span lang="fr">Rappels</span></button>
+        <button type="button" role="tab" id="ag-t3" aria-controls="ag-p3" aria-selected="false"><span lang="en">Doctor’s orders</span><span lang="fr">Les ordres du médecin</span></button>
+        <button type="button" role="tab" id="ag-t4" aria-controls="ag-p4" aria-selected="false"><span lang="en">Emergencies</span><span lang="fr">Urgences</span></button>
+      </div>
+    </div>
+    <div class="ag-screens">
+      <div class="ag-scene" id="ag-p1" role="tabpanel" aria-labelledby="ag-t1">
+        <p><span lang="en">The patient asks for a visit. The assistant takes their name, number and reason, offers free times and books one. The doctor is told straight away.</span><span lang="fr">Le patient demande un rendez-vous. L'assistant note son nom, son numéro et le motif, propose des créneaux libres et réserve. Le médecin est prévenu aussitôt.</span></p>
+        <div class="ag-pair">
+          <figure><figcaption><span lang="en">What the patient sees</span><span lang="fr">Côté patient</span></figcaption><img src="../img/agents/book-patient.webp" alt="Chat in Tunisian Derja where a patient books an appointment for 9:00" data-fr-alt="Conversation en derja où un patient réserve un rendez-vous à 9 h" width="740" height="1220" loading="lazy"></figure>
+          <figure><figcaption><span lang="en">What the doctor receives</span><span lang="fr">Côté médecin</span></figcaption><img src="../img/agents/book-doctor.webp" alt="The doctor’s thread: the day’s summary, then an alert for the new appointment and its reason" data-fr-alt="Fil du médecin : le résumé du jour, puis l’annonce du nouveau rendez-vous et son motif" width="740" height="1220" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="ag-scene" id="ag-p2" role="tabpanel" aria-labelledby="ag-t2">
+        <p><span lang="en">The day before, the patient gets a reminder and answers yes or no. In the morning, the doctor gets a summary of the day.</span><span lang="fr">La veille, le patient reçoit un rappel et répond oui ou non. Le matin, le médecin reçoit le résumé de sa journée.</span></p>
+        <div class="ag-pair">
+          <figure><figcaption><span lang="en">What the patient sees</span><span lang="fr">Côté patient</span></figcaption><img src="../img/agents/remind-patient.webp" alt="Chat ending with a reminder that asks the patient to confirm" data-fr-alt="Conversation qui se termine par un rappel demandant au patient de confirmer" width="740" height="1220" loading="lazy"></figure>
+          <figure><figcaption><span lang="en">What the doctor receives</span><span lang="fr">Côté médecin</span></figcaption><img src="../img/agents/remind-doctor.webp" alt="The doctor asks for reminders to be sent, then receives the morning summary" data-fr-alt="Le médecin demande l’envoi des rappels, puis reçoit le résumé du matin" width="740" height="1220" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="ag-scene" id="ag-p3" role="tabpanel" aria-labelledby="ag-t3">
+        <p><span lang="en">The doctor types or says what to do: show tomorrow’s list, check on a patient in two days, block an afternoon. The shared agenda follows the bookings.</span><span lang="fr">Le médecin écrit ou dicte ses ordres : la liste de demain, prendre des nouvelles d'un patient dans deux jours, bloquer un après-midi. L'agenda partagé suit les réservations.</span></p>
+        <div class="ag-pair">
+          <figure><figcaption><span lang="en">The doctor’s orders</span><span lang="fr">Les ordres</span></figcaption><img src="../img/agents/orders-doctor.webp" alt="The doctor asks who is booked tomorrow, then schedules a follow-up message" data-fr-alt="Le médecin demande qui vient demain, puis programme un message de suivi" width="740" height="1220" loading="lazy"></figure>
+          <figure><figcaption><span lang="en">The shared agenda</span><span lang="fr">L’agenda partagé</span></figcaption><img src="../img/agents/orders-agenda.webp" alt="Agenda with booked and free times and the assistant’s latest actions" data-fr-alt="Agenda avec créneaux réservés et libres et les dernières actions de l’assistant" width="744" height="1290" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="ag-scene" id="ag-p4" role="tabpanel" aria-labelledby="ag-t4">
+        <p><span lang="en">When a message sounds like an emergency, the assistant is built to tell the patient to call 190, Tunisia’s ambulance number, and to alert the doctor at once.</span><span lang="fr">Quand un message ressemble à une urgence, l'assistant est conçu pour dire au patient d'appeler le 190 (SAMU en Tunisie) et pour alerter le médecin immédiatement.</span></p>
+        <div class="ag-pair">
+          <figure><figcaption><span lang="en">What the patient sees</span><span lang="fr">Côté patient</span></figcaption><img src="../img/agents/urgent-patient.webp" alt="A patient reports chest pain and is told to call 190" data-fr-alt="Un patient signale une douleur à la poitrine et il lui est demandé d’appeler le 190" width="740" height="1220" loading="lazy"></figure>
+          <figure><figcaption><span lang="en">What the doctor receives</span><span lang="fr">Côté médecin</span></figcaption><img src="../img/agents/urgent-doctor.webp" alt="An urgent alert in the doctor’s thread" data-fr-alt="Une alerte urgente dans le fil du médecin" width="740" height="1220" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+    <p class="ag-fine"><span lang="en">Screens from the demo, in Derja and French. The practice, patients and agenda are examples, and the assistant’s chat replies shown here were written for this scenario. It is not connected to WhatsApp or to a real calendar yet.</span><span lang="fr">Écrans de la démo, en derja et en français. Le cabinet, les patients et l'agenda sont des exemples, et les réponses de l'assistant montrées ici ont été rédigées pour ce scénario. Il n'est pas encore relié à WhatsApp ni à un vrai agenda.</span></p>
+    <ul class="ag-rules">
+      <li><b><span lang="en">No medical advice</span><span lang="fr">Aucun avis médical</span></b><span lang="en">Medical questions are passed on to the doctor.</span><span lang="fr">Les questions médicales sont transmises au médecin.</span></li>
+      <li><b><span lang="en">The doctor stays in charge</span><span lang="fr">Le médecin garde la main</span></b><span lang="en">They can ask to be disturbed for emergencies only.</span><span lang="fr">Il peut demander à n'être dérangé que pour les urgences.</span></li>
+      <li><b><span lang="en">It says what it is</span><span lang="fr">Il dit ce qu'il est</span></b><span lang="en">It tells patients it is the practice’s assistant, not a person.</span><span lang="fr">Il annonce aux patients qu'il est l'assistant du cabinet, pas une personne.</span></li>
+    </ul>
+    <div class="ag-ask">
+      <p><span lang="en">Does your practice or business get the same questions all day?</span><span lang="fr">Votre cabinet ou votre entreprise reçoit les mêmes questions toute la journée&nbsp;?</span></p>
+      <div>
+        <a class="btn inv" href="https://wa.me/21653106229" target="_blank" rel="noopener"><span lang="en">Ask to see the demo</span><span lang="fr">Demander à voir la démo</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="tl-link" href="#quote" data-quote="ai"><span lang="en">AI agent prices</span><span lang="fr">Tarifs des agents IA</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ag-mail">
+    <figure><img src="../img/agents/gmail-digest.webp" alt="Telegram screen with the morning email digest; the email contents are hidden" data-fr-alt="Écran Telegram avec le résumé des e-mails du matin ; leur contenu est masqué" width="422" height="938" loading="lazy"></figure>
+    <div>
+      <h3>Gmail AI Assistant</h3>
+      <p><span lang="en">It reads Gmail, uses Gemini to pick out what matters and sorts it as urgent, high or normal. Every morning it sends a digest on Telegram, in Tunisian Derja.</span><span lang="fr">Il lit Gmail, repère l'important avec Gemini et le classe en urgent, élevé ou normal. Chaque matin, il envoie un résumé sur Telegram, en derja tunisienne.</span></p>
+      <ul>
+        <li><span lang="en">Read-only: it never sends, changes or deletes an email</span><span lang="fr">Lecture seule : il n'envoie, ne modifie et ne supprime aucun e-mail</span></li>
+        <li><span lang="en">Reports on request, such as /today or /search</span><span lang="fr">Rapports à la demande, comme /today ou /search</span></li>
+        <li><span lang="en">Runs on Google Apps Script, with no server to pay for</span><span lang="fr">Tourne sur Google Apps Script, sans serveur à payer</span></li>
+      </ul>
+      <a class="btn" href="https://github.com/OussEmabouchahwa/Gmail-AI-Assistant" target="_blank" rel="noopener"><span lang="en">See the code on GitHub</span><span lang="fr">Voir le code sur GitHub</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="proof" aria-labelledby="proof-h">
   <h2 id="proof-h" data-reveal><span lang="en">One person who writes code and cuts film.</span><span lang="fr">Une seule personne pour le code et le montage.</span></h2>
   <p class="lede" data-reveal style="--d:.1s"><span lang="en">Your reels, your site and your automations come from the same hands, so they look like one brand and you have one person to call.</span><span lang="fr">Vos reels, votre site et vos automatisations sortent des mêmes mains&nbsp;: ils ressemblent à une seule marque, et vous n'avez qu'un seul interlocuteur.</span></p>
