@@ -114,6 +114,16 @@ tr.new td{background:var(--acc2)}
 .own-h{display:flex;gap:10px;align-items:center;background:#075e54;color:#fff;padding:10px 12px}.own-h small{opacity:.8;margin-left:auto;font-size:12px}
 .own-msgs{background:#efeae2;max-height:380px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .own-msgs .m{align-self:flex-start;max-width:92%}
+.own-bar{display:flex;gap:6px;padding:8px;background:#f0f2f5;align-items:center}
+.own-bar input{flex:1;border:0;border-radius:20px;padding:10px 14px;background:#fff;color:#111;font-size:16px;min-height:42px}
+.own-bar button{width:42px;height:42px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center;flex:none}
+.clip{width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:none;border-radius:50%}
+.own-msgs .m.in{align-self:flex-end;max-width:85%}
+.m img{display:block;width:100%;max-width:230px;border-radius:6px;margin-bottom:5px;background:#fff}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;display:block;background:#fff;border:1px solid var(--line)}
+.ph{display:grid;gap:4px;justify-items:start}.ph label{font-size:12px;color:var(--acc);cursor:pointer;font-weight:600}
+.carta td{vertical-align:middle}.x{border:0;background:transparent;font-size:20px;color:var(--mut);width:40px;height:40px;border-radius:10px}
+.sw{width:22px;height:22px;accent-color:var(--acc)}
 .own-empty{color:#667781;font-size:13.5px;text-align:center;padding:16px 8px}
 .m.own{background:#fff7d6!important;color:#3d2e00!important}
 .trace{display:grid;gap:6px;font-size:14px;margin:0;padding:0;list-style:none}
@@ -140,7 +150,7 @@ tr.new td{background:var(--acc2)}
     <div class="box">
       <div class="hd"><h2>Tu WhatsApp de dueño</h2><button class="btn" id="resumen" type="button">Enviar resumen del día</button></div>
       <p class="small" style="margin:-4px 0 10px">El asistente te avisa al momento de cada encargo, de los pedidos que necesitan tu decisión y de cualquier reclamación. Cada noche a las 21:00 te manda el resumen del día.</p>
-      <div class="own-chat"><div class="own-h"><span class="av" style="width:30px;height:30px"><svg width="18" height="18" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 15h16l-1.5 7h-13z" fill="#d6336c"/><path d="M4 15c0-3 4-5 9-5s9 2 9 5z" fill="#f7b6cc"/></svg></span><b>Asistente Musiu</b><small>solo para ti</small></div><div class="own-msgs" id="own"><div class="own-empty">Aquí llegarán tus avisos. Prueba un ejemplo o haz un encargo desde el móvil.</div></div></div>
+      <div class="own-chat"><div class="own-h"><span class="av" style="width:30px;height:30px"><svg width="18" height="18" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 15h16l-1.5 7h-13z" fill="#d6336c"/><path d="M4 15c0-3 4-5 9-5s9 2 9 5z" fill="#f7b6cc"/></svg></span><b>Asistente Musiu</b><small>solo para ti</small></div><div class="own-msgs" id="own"><div class="own-empty">Aquí llegarán tus avisos. Prueba un ejemplo o haz un encargo desde el móvil.</div></div><form class="own-bar" id="of"><label class="clip" title="Enviar una foto">📎<input type="file" accept="image/*" id="ofile" hidden></label><input id="oq" autocomplete="off" placeholder="Escríbele al asistente: «precio bento 28»" aria-label="Mensaje al asistente"><button aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form></div>
     </div>
 
     <div class="box">
@@ -153,8 +163,9 @@ tr.new td{background:var(--acc2)}
 
     <div class="box carta">
       <div class="hd"><h2>Vuestra carta</h2><span class="tag">Precios de ejemplo</span></div>
-      <p class="small" style="margin:-4px 0 10px">Lo que cambiéis aquí, el asistente lo usa al momento.</p>
-      <div class="scroll"><table id="carta"><thead><tr><th>Producto</th><th>Raciones</th><th>Precio (€)</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" style="margin:-4px 0 10px">Cambiad precios, fotos y productos aquí o escribiéndole al asistente desde vuestro WhatsApp («precio bento 28», «añade tarta Oreo 40», «agotado pistacho», o mandándole una foto). Lo usa al momento.</p>
+      <div class="scroll"><table id="carta"><thead><tr><th>Foto</th><th>Producto</th><th>Raciones</th><th>Precio (€)</th><th>Disponible</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button class="btn g" id="addp" type="button" style="margin-top:12px">+ Añadir producto</button>
       <p class="small" style="margin:12px 0 0">Sabores: <span id="sab"></span> · Antelación mínima: <b id="ant"></b> días · Horario: lun–vie 10:00–20:00, sáb 11:00–16:00, dom cerrado · C. de Toledo, 171 (Arganzuela)</p>
     </div>
   </section>
@@ -171,11 +182,24 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 36px;color:var(--m
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CARTA=[
- {id:'pers',n:'Tarta personalizada',r:'10–12',p:45},
- {id:'tem',n:'Tarta temática infantil',r:'12–15',p:55},
- {id:'bento',n:'Bento cake',r:'2–4',p:25},
- {id:'pisos',n:'Tarta de pisos (bodas y eventos)',r:'30+',p:120},
- {id:'cup',n:'Cupcakes decorados (caja de 6)',r:'6',p:18}];
+ {id:'pers',n:'Tarta personalizada',r:'10–12',p:45,on:true},
+ {id:'tem',n:'Tarta temática infantil',r:'12–15',p:55,on:true},
+ {id:'bento',n:'Bento cake',r:'2–4',p:25,on:true},
+ {id:'pisos',n:'Tarta de pisos (bodas y eventos)',r:'30+',p:120,on:true},
+ {id:'cup',n:'Cupcakes decorados (caja de 6)',r:'6',p:18,on:true}];
+const KW={bento:/bento/,cup:/cupcake/,pisos:/piso/,pers:/personaliz/,tem:/tem[aá]tic|infantil|niñ|dinosaur|unicorn/};
+try{const s=JSON.parse(localStorage.getItem('musiu-carta')||'null');if(Array.isArray(s)&&s.length){CARTA.length=0;s.forEach(x=>CARTA.push(x))}}catch{}
+function saveCarta(){try{localStorage.setItem('musiu-carta',JSON.stringify(CARTA))}catch{try{localStorage.setItem('musiu-carta',JSON.stringify(CARTA.map(c=>Object.assign({},c,{img:null}))))}catch{}}}
+const byId=id=>CARTA.find(c=>c.id===id);
+function drawCake(c){const k=c.id,a=['#f7b6cc','#c98b5f','#f3e2c7','#b9e0d2','#d9c2f0','#ffd59e'][Math.abs([...c.n].reduce((s,x)=>s+x.charCodeAt(0),0))%6];
+ let body;
+ if(k==='cup')body=`<path d="M70 150h100l-12 60H82z" fill="#e7c8a0"/><path d="M78 150c-10-35 25-50 42-62 17 12 52 27 42 62z" fill="${a}"/><circle cx="120" cy="84" r="9" fill="#d6336c"/>`;
+ else if(k==='pisos')body=`<rect x="55" y="160" width="130" height="52" rx="8" fill="#fff"/><rect x="72" y="115" width="96" height="48" rx="8" fill="#fff"/><rect x="88" y="76" width="64" height="42" rx="8" fill="#fff"/><path d="M55 172h130M72 126h96M88 86h64" stroke="${a}" stroke-width="7"/><circle cx="120" cy="70" r="8" fill="#d6336c"/>`;
+ else if(k==='bento')body=`<rect x="62" y="96" width="116" height="116" rx="12" fill="#c9a27a"/><rect x="82" y="128" width="76" height="56" rx="10" fill="${a}"/><path d="M90 128q8 10 16 0q8 10 16 0q8 10 16 0q8 10 12 0" fill="none" stroke="#fff" stroke-width="5"/>`;
+ else body=`<rect x="58" y="112" width="124" height="96" rx="12" fill="${a}"/><path d="M58 126q10 18 20 0q10 18 21 0q10 18 21 0q10 18 21 0q10 18 21 0q10 18 20 0v-6H58z" fill="#fff"/>${k==='tem'?'<path d="M112 60l8-22 8 22z" fill="#ffd166"/><circle cx="120" cy="92" r="16" fill="#8fd3a8"/>':'<circle cx="96" cy="104" r="7" fill="#d6336c"/><circle cx="120" cy="100" r="7" fill="#d6336c"/><circle cx="144" cy="104" r="7" fill="#d6336c"/>'}`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#fdf1f5"/><ellipse cx="120" cy="214" rx="92" ry="12" fill="#e9d6dc"/>${body}</svg>`;
+ return 'data:image/svg+xml,'+encodeURIComponent(svg);}
+const foto=c=>c.img||drawCake(c);
 const SABORES=['Red velvet','Chocolate belga','Vainilla y frutos rojos','Zanahoria','Pistacho','Lotus'];
 const ANT=3;
 let orders=[],msgCount=0,draft={},step='inicio',busy=false,turns=[];
@@ -185,10 +209,17 @@ const fmt=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'l
 const hhmm=()=>new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
 
 function renderCarta(){
- $('#carta tbody').innerHTML=CARTA.map((c,i)=>`<tr><td>${esc(c.n)}</td><td>${esc(c.r)}</td><td><input type="number" min="0" step="1" data-i="${i}" value="${c.p}" aria-label="Precio de ${esc(c.n)}"></td></tr>`).join('');
+ $('#carta tbody').innerHTML=CARTA.map((c,i)=>`<tr><td><div class="ph"><img class="thumb" src="${esc(foto(c))}" alt=""><label>Cambiar<input type="file" accept="image/*" data-i="${i}" data-f="img" hidden></label></div></td><td><input data-i="${i}" data-f="n" value="${esc(c.n)}" aria-label="Nombre"></td><td style="width:90px"><input data-i="${i}" data-f="r" value="${esc(c.r)}" aria-label="Raciones"></td><td style="width:100px"><input type="number" min="0" step="1" data-i="${i}" data-f="p" value="${c.p}" aria-label="Precio de ${esc(c.n)}"></td><td><input class="sw" type="checkbox" data-i="${i}" data-f="on" ${c.on!==false?'checked':''} aria-label="Disponible"></td><td><button class="x" type="button" data-del="${i}" aria-label="Quitar ${esc(c.n)}">×</button></td></tr>`).join('');
  $('#sab').textContent=SABORES.join(', ');$('#ant').textContent=ANT;
 }
-$('#carta').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){CARTA[i].p=Math.max(0,Number(e.target.value)||0);addTrace(`Carta actualizada: ${CARTA[i].n} → ${CARTA[i].p} €`)}});
+$('#carta').addEventListener('input',e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null||!CARTA[i]||f==='img'||f==='on')return;CARTA[i][f]=f==='p'?Math.max(0,Number(el.value)||0):el.value;saveCarta();});
+$('#carta').addEventListener('change',e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null||!CARTA[i])return;
+ if(f==='p')addTrace(`Carta actualizada: ${CARTA[i].n} → ${CARTA[i].p} €`);
+ if(f==='on'){CARTA[i].on=el.checked;saveCarta();addTrace(`${CARTA[i].n}: ${el.checked?'disponible':'agotado'}`)}
+ if(f==='img'&&el.files[0])leerFoto(el.files[0]).then(u=>{CARTA[i].img=u;saveCarta();renderCarta();addTrace(`Nueva foto para ${CARTA[i].n}`)})});
+$('#carta').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const c=CARTA.splice(Number(b.dataset.del),1)[0];saveCarta();renderCarta();addTrace(`Producto quitado: ${c.n}`)});
+$('#addp').addEventListener('click',()=>{CARTA.push({id:'p'+Date.now(),n:'Nuevo producto',r:'—',p:0,on:true});saveCarta();renderCarta();const ins=$('#carta').querySelectorAll('input[data-f="n"]');ins[ins.length-1].select()});
+function leerFoto(file){return new Promise((ok,ko)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,480/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);ok(cv.toDataURL('image/jpeg',.82))};img.onerror=ko;img.src=url})}
 
 function renderOrders(){
  $('#orders tbody').innerHTML=orders.map((o,i)=>`<tr class="${i===0&&o.fresh?'new':''}"><td>${esc(o.fecha)}</td><td>${esc(o.nombre)}<br><span class="small">${esc(o.tel)}</span></td><td>${esc(o.producto)}<br><span class="small">${esc(o.sabor)}</span></td><td>${esc(o.texto||'—')}</td><td class="n">${o.estado==='pendiente'||o.precio===''?'a presupuestar':esc(o.precio)+' €'}</td><td>${o.estado==='pendiente'?`<span class="tag p">Espera tu decisión</span><br><button class="mini ok" data-a="ok" data-i="${i}">Aceptar</button><button class="mini ko" data-a="no" data-i="${i}">Rechazar</button>`:o.estado==='aceptado'?'<span class="tag ok2">Aceptado por ti</span>':o.estado==='rechazado'?'<span class="tag no">Rechazado</span>':'<span class="tag ok2">Apuntado</span>'}</td></tr>`).join('');
@@ -198,6 +229,7 @@ function renderOrders(){
 }
 function addTrace(t){const ul=$('#trace');if(ul.dataset.started!=='1'){ul.innerHTML='';ul.dataset.started='1'}const li=document.createElement('li');li.textContent=hhmm()+' · '+t;ul.prepend(li);while(ul.children.length>7)ul.lastChild.remove()}
 
+function photoBubble(c,box){const d=document.createElement('div');d.className='m out';const im=document.createElement('img');im.src=foto(c);im.alt=c.n;const cap=document.createElement('span');cap.textContent=`${c.n} · desde ${c.p} €`;const t=document.createElement('time');t.textContent=hhmm();d.append(im,cap,t);(box||$('#msgs')).append(d);(box||$('#msgs')).scrollTop=1e6;return d}
 function bubble(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;const t=document.createElement('time');t.textContent=hhmm()+(who==='in'?' ✓✓':'');d.append(t);$('#msgs').append(d);$('#msgs').scrollTop=1e6;return d}
 function typing(on){let t=$('#typ');if(on&&!t){t=document.createElement('div');t.id='typ';t.className='typing';t.textContent='escribiendo…';$('#msgs').append(t);$('#msgs').scrollTop=1e6;$('#st').textContent='escribiendo…'}if(!on&&t){t.remove();$('#st').textContent='en línea · responde al instante'}}
 function chips(list){$('#chips').innerHTML=list.map(c=>`<button type="button">${esc(c)}</button>`).join('')}
@@ -222,11 +254,14 @@ function checkFecha(d){
 }
 
 /* ---------- motor sin IA (flujo de encargo) ---------- */
+const STOP=['tarta','tartas','caja','para','decorados','decoradas','bodas','eventos','con','de','y'];
 function findProd(t){t=t.toLowerCase();
- if(/bento/.test(t))return CARTA[2];if(/cupcake/.test(t))return CARTA[4];if(/piso|boda|evento/.test(t))return CARTA[3];
- if(/personaliz/.test(t))return CARTA[0];if(/tem[aá]tic|infantil|niñ|dinosaur|unicorn/.test(t))return CARTA[1];if(/tarta|cumple|aniversario/.test(t))return CARTA[0];return null}
+ for(const c of CARTA){const words=c.n.toLowerCase().replace(/[()]/g,'').split(/\s+/).filter(w=>w.length>3&&!STOP.includes(w));if(!KW[c.id]&&words.some(w=>t.includes(w)))return c}
+ for(const id of ['bento','cup','pisos','pers','tem']){const c=byId(id);if(c&&KW[id].test(t))return c}
+ for(const c of CARTA){const words=c.n.toLowerCase().replace(/[()]/g,'').split(/\s+/).filter(w=>w.length>3&&!STOP.includes(w));if(words.some(w=>t.includes(w)))return c}
+ if(/tarta|cumple|aniversario/.test(t))return byId('pers')||CARTA[0];return null}
 function findSabor(t){t=t.toLowerCase();return SABORES.find(s=>t.includes(s.toLowerCase().split(' ')[0].replace('belga','')))||null}
-function cartaTxt(){return CARTA.map(c=>`• ${c.n} (${c.r} raciones): desde ${c.p} €`).join('\n')}
+function cartaTxt(){return CARTA.filter(c=>c.on!==false).map(c=>`• ${c.n} (${c.r} raciones): desde ${c.p} €`).join('\n')}
 function local(text){
  const t=text.toLowerCase();
  if(/horario|abr[ií]s|abiert|hora/.test(t)&&step==='inicio')return {r:'Abrimos de lunes a viernes de 10:00 a 20:00 y los sábados de 11:00 a 16:00. Los domingos, cerrado 🙂\nEstamos en C. de Toledo, 171 (Arganzuela).',ch:['Quiero encargar una tarta','Ver precios']};
@@ -239,6 +274,9 @@ function local(text){
   step='inicio';draft={};return {r:`Gracias, ${nom}. Ya lo tiene el equipo y te llaman hoy mismo para solucionarlo 🤍`}}
  if(step!=='queja'&&esQueja(t)){step='queja';draft={queja:text.trim()};addTrace('Detecta una reclamación → no promete nada, avisa al dueño');
   return {r:'Siento mucho lo que ha pasado 😔 Quiero que el equipo lo vea ahora mismo y te lo solucione en persona.\n¿Me dejas tu nombre y un teléfono?',ch:['Lucía Pérez, 699 112 233']}}
+ if(/foto|imagen|ver (la|las|el|los|alg)|c[oó]mo (son|es|queda)|ejemplos/.test(t)){const p=findProd(t);
+  if(p){addTrace(`Envía la foto de ${p.n}`);return {img:[p],r:`Así es nuestra ${p.n.toLowerCase()} 😍 Desde ${p.p} €. ¿Te la preparamos?`,ch:['Quiero encargar una tarta','Ver precios']}}
+  const ps=CARTA.filter(c=>c.on!==false).slice(0,3);addTrace('Envía fotos de la carta');return {img:ps,r:'¡Claro! Aquí tienes algunas de nuestras tartas 🎂 ¿Cuál te gusta más?',ch:ps.map(c=>c.n)}}
  if((step==='inicio'||step==='hecho')&&grande(t)){step='esc';draft={pedido:text.trim()};addTrace('Pedido grande o especial → no decide solo, lo pasa al dueño');
   return {r:/descuent|rebaja|m[aá]s barato/.test(t)?'Los descuentos los decide directamente el equipo 🙂 Déjame tu nombre y un teléfono y se lo paso ahora mismo para que te digan algo.':'¡Qué bonito encargo! 🤍 Los pedidos grandes los revisa directamente el equipo, para confirmar fecha y presupuesto sin errores.\n¿Me dejas tu nombre y un teléfono? Te escriben en cuanto lo vean.',ch:['Ana García, 655 432 109']}}
  if(step==='esc'){const tel=(text.match(/(\+?\d[\d\s]{7,})/)||[])[1];if(!tel)return {r:'¿Me pasas un teléfono para que el equipo te escriba? 🙂'};
@@ -246,7 +284,8 @@ function local(text){
   pendiente({nombre:nom,tel:tel.trim(),pedido:draft.pedido});step='inicio';draft={};
   return {r:`Gracias, ${nom}. Ya se lo he pasado al equipo con todos los detalles; te escriben hoy mismo para confirmarlo contigo 🤍`}}
  if(step==='inicio'&&/hac[eé]is|ten[eé]is|hacen|tienen/.test(t)&&!/quiero|encarg|necesito|pedir/.test(t))return {r:'¡Sí! 🎂 Hacemos tartas personalizadas, temáticas, bento cakes, tartas de pisos y cupcakes, todo a mano en nuestro obrador.\n¿Quieres encargar una o ver los precios?',ch:['Quiero encargar una tarta','Ver precios']};
- if(step==='inicio'){const p=findProd(t);if(p){draft={producto:p.n,precio:p.p};step='sabor';addTrace(`Entiende: quiere un encargo → ${p.n}`);return {r:`¡Qué bien! 🎂 ${p.n}, ${p.r} raciones, desde ${p.p} €.\n¿De qué sabor la quieres?`,ch:SABORES}}
+ if(step==='inicio'){const p=findProd(t);if(p&&p.on===false){const alt=CARTA.filter(c=>c.on!==false).slice(0,3);return {r:`Ahora mismo no tenemos ${p.n.toLowerCase()} disponible 😔 ¿Te apetece otra cosa?`,ch:alt.map(c=>c.n)}}
+  if(p){draft={producto:p.n,precio:p.p};step='sabor';addTrace(`Entiende: quiere un encargo → ${p.n}`);return {img:[p],r:`¡Qué bien! 🎂 ${p.n}, ${p.r} raciones, desde ${p.p} €.\n¿De qué sabor la quieres?`,ch:SABORES}}
   return {r:'¡Hola! 👋 Soy el asistente de Musiu Bakery. Te ayudo con encargos de tartas, precios y horarios.\n¿Qué necesitas?',ch:['Quiero encargar una tarta','Ver precios','Horario']}}
  if(step==='sabor'){const s=findSabor(t)||(text.trim().length<25?text.trim():null);if(!s)return {r:'¿Qué sabor te apetece? Tenemos '+SABORES.join(', ')+'.',ch:SABORES};draft.sabor=s;step='fecha';return {r:`${s}, buena elección 😋\n¿Para qué día la necesitas? (Recuerda: ${ANT} días de antelación)`,ch:['El sábado','El 20 de diciembre']}}
  if(step==='fecha'){const d=parseFecha(t);if(!d)return {r:'¿Me dices la fecha? Por ejemplo «el sábado» o «20 de diciembre» 🙂'};
@@ -261,6 +300,24 @@ function local(text){
 }
 let quejas=[],fuera=0;
 function avisar(txt){const box=$('#own');const e=box.querySelector('.own-empty');if(e)e.remove();const d=document.createElement('div');d.className='m out';d.textContent=txt;const t=document.createElement('time');t.textContent=hhmm();d.append(t);box.append(d);box.scrollTop=1e6;addTrace('Avisa al dueño por WhatsApp');}
+let fotoPend=null;
+function ownerMsg(txt,who){const box=$('#own');const e=box.querySelector('.own-empty');if(e)e.remove();const d=document.createElement('div');d.className='m '+(who||'out');d.textContent=txt;const t=document.createElement('time');t.textContent=hhmm()+(who==='in'?' ✓✓':'');d.append(t);box.append(d);box.scrollTop=1e6;return d}
+function ownerImg(url){const box=$('#own');const e=box.querySelector('.own-empty');if(e)e.remove();const d=document.createElement('div');d.className='m in';const im=document.createElement('img');im.src=url;im.alt='';d.append(im);box.append(d);box.scrollTop=1e6}
+function ownerCmd(text){const t=text.toLowerCase().trim();let m;
+ const prod=s=>findProd(s)||CARTA.find(c=>c.n.toLowerCase().includes(s.trim()));
+ if(fotoPend&&(m=prod(t))){m.img=fotoPend;fotoPend=null;saveCarta();renderCarta();addTrace(`Nueva foto para ${m.n}`);return `✅ Foto guardada para «${m.n}». Se la enviaré a los clientes que pregunten por ella.`}
+ if(m=t.match(/^(?:añade|añadir|nuevo|nueva|agrega)\s+(.+?)\s+(\d+(?:[.,]\d+)?)\s*€?$/)){const n=m[1].replace(/^./,x=>x.toUpperCase());CARTA.push({id:'p'+Date.now(),n,r:'—',p:Number(m[2].replace(',','.')),on:true});saveCarta();renderCarta();addTrace(`Producto añadido: ${n}`);return `✅ Añadido «${n}» a ${m[2]} €. Mándame una foto con su nombre si quieres que la enseñe a los clientes.`}
+ if((m=t.match(/^(?:precio|cambia|pon)\s+(.+?)\s+(?:a\s+)?(\d+(?:[.,]\d+)?)\s*€?$/))||(m=t.match(/^(.+?)\s+a\s+(\d+(?:[.,]\d+)?)\s*€?$/))){const p=prod(m[1]);if(!p)return `No encuentro «${m[1]}» en la carta. Escríbeme el nombre como aparece en el panel.`;const old=p.p;p.p=Number(m[2].replace(',','.'));saveCarta();renderCarta();addTrace(`Carta actualizada: ${p.n} → ${p.p} €`);return `✅ «${p.n}»: ${old} € → ${p.p} €. Ya lo digo así a los clientes.`}
+ if(m=t.match(/^(?:quita|quitar|elimina|borra)\s+(.+)/)){const p=prod(m[1]);if(!p)return `No encuentro «${m[1]}» en la carta.`;CARTA.splice(CARTA.indexOf(p),1);saveCarta();renderCarta();addTrace(`Producto quitado: ${p.n}`);return `✅ He quitado «${p.n}» de la carta.`}
+ if(m=t.match(/^(?:agotad[oa]s?|sin)\s+(.+)/)){const p=prod(m[1]);if(!p)return `No encuentro «${m[1]}».`;p.on=false;saveCarta();renderCarta();addTrace(`${p.n}: agotado`);return `✅ «${p.n}» marcado como agotado. Si alguien lo pide, le ofrezco otra cosa.`}
+ if(m=t.match(/^(?:disponible|hay|vuelve)\s+(.+)/)){const p=prod(m[1]);if(!p)return `No encuentro «${m[1]}».`;p.on=true;saveCarta();renderCarta();return `✅ «${p.n}» vuelve a estar disponible.`}
+ if(/resumen/.test(t))return resumen();
+ return 'Puedo cambiar la carta por ti. Escríbeme por ejemplo:\n• precio bento 28\n• añade tarta Oreo 40\n• quita cupcakes\n• agotado pistacho\n• resumen\nO mándame una foto con el nombre del producto.';}
+$('#of').addEventListener('submit',e=>{e.preventDefault();const v=$('#oq').value.trim();if(!v)return;$('#oq').value='';ownerMsg(v,'in');setTimeout(()=>ownerMsg(ownerCmd(v)),500)});
+$('#ofile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;leerFoto(f).then(u=>{ownerImg(u);const cap=$('#oq').value.trim();$('#oq').value='';
+ const p=cap&&(findProd(cap.toLowerCase())||CARTA.find(c=>c.n.toLowerCase().includes(cap.toLowerCase())));
+ if(cap)ownerMsg(cap,'in');
+ setTimeout(()=>{if(p){p.img=u;saveCarta();renderCarta();addTrace(`Nueva foto para ${p.n}`);ownerMsg(`✅ Foto guardada para «${p.n}». Se la enviaré a los clientes que pregunten por ella.`)}else{fotoPend=u;ownerMsg('¡Qué buena pinta! 😍 ¿De qué producto es esta foto?')}},500)})});
 function esQueja(t){return /queja|reclama|mal estado|rot[ao]|horrible|fatal|no me gust|decepcion|tarde|equivocad|devol/.test(t)}
 function grande(t){const n=Math.max(0,...(t.match(/\d+/g)||['0']).map(Number).filter(x=>x<1000));
  return /boda|evento|empresa|catering|comuni[oó]n|piso|descuent|rebaja|m[aá]s barato/.test(t)||(n>=20&&/cupcake|raci|persona|invitad|unidad|galleta|tarta/.test(t))||(n>=3&&n<20&&/tartas/.test(t));}
@@ -284,13 +341,16 @@ function registrar(o){
 let sample=null;
 function rules(){return `Eres el asistente de WhatsApp de Musiu Bakery, pastelería de tartas decoradas y personalizadas en C. de Toledo, 171 (Arganzuela, Madrid). Hoy es ${fmt(today())}.
 Horario: lunes a viernes 10:00–20:00, sábado 11:00–16:00, domingo cerrado.
-Carta (precios orientativos, desde): ${CARTA.map(c=>`${c.n} (${c.r} raciones) ${c.p} €`).join('; ')}.
+Carta (precios orientativos, desde): ${CARTA.map(c=>`${c.n} (${c.r} raciones) ${c.p} €${c.on===false?' AGOTADO':''}`).join('; ')}.
 Sabores: ${SABORES.join(', ')}. Antelación mínima: ${ANT} días; domingos no hay recogidas.
 Cómo respondes: en el idioma del cliente, cercano y breve (2–4 frases, 1 emoji como mucho), como una persona del equipo. Nunca inventes precios, productos, sabores ni disponibilidad que no estén aquí.
 Para un encargo pide, uno por uno: producto, sabor, fecha (compruébala SIEMPRE con la herramienta comprobar_fecha), mensaje o diseño, y nombre + teléfono. Cuando tengas todo, llama a registrar_encargo y confirma con un resumen corto, diciendo que el equipo escribirá para confirmar el diseño y la señal.
+Si el cliente pide fotos o quiere ver un producto, llama a enviar_foto con el nombre del producto (no describas fotos que no envías). Si un producto está agotado, ofrece otro.
 Si el cliente se queja, pide disculpas, no prometas descuentos ni devoluciones, pide nombre y teléfono y llama a pasar_al_dueno con el resumen empezando por «RECLAMACIÓN».
 Decisiones grandes NO las tomas tú: pedidos para bodas, eventos o empresas, tartas de pisos, 20 o más unidades/raciones, varias tartas, descuentos, quejas o cualquier cosa fuera de la carta. En esos casos no des precio ni confirmes nada: pide nombre y teléfono y llama a pasar_al_dueno; luego di que el equipo le escribe hoy mismo.`}
 const tools=[
+ {name:'enviar_foto',description:'Envía al cliente la foto de un producto de la carta. Devuelve {ok} o un error si no existe.',inputSchema:{type:'object',properties:{producto:{type:'string'}},required:['producto']},
+  execute(i){const p=findProd(String(i.producto))||CARTA.find(c=>c.n.toLowerCase().includes(String(i.producto).toLowerCase()));if(!p)throw new Error('producto no encontrado');photoBubble(p);addTrace(`Envía la foto de ${p.n}`);return {ok:true,producto:p.n}}},
  {name:'pasar_al_dueno',description:'Pasa al dueño un pedido grande o especial (bodas, eventos, muchas unidades, descuentos, quejas) para que decida él. Llamar con un resumen del pedido, nombre y teléfono.',inputSchema:{type:'object',properties:{resumen:{type:'string'},nombre:{type:'string'},telefono:{type:'string'}},required:['resumen','nombre','telefono']},
   execute(i){const r=String(i.resumen);if(/^RECLAMACI/i.test(r)){quejas.push({nombre:String(i.nombre),tel:String(i.telefono),txt:r});avisar(`⚠️ Reclamación\n${i.nombre} · ${i.telefono}\n«${r.replace(/^RECLAMACI[ÓO]N:?\s*/i,'')}»\n\nNo le he prometido descuentos ni devoluciones: eso lo decides tú.`);return {ok:true}}
    addTrace('Pedido grande o especial → no decide solo, lo pasa al dueño');pendiente({nombre:String(i.nombre),tel:String(i.telefono),pedido:r});return {ok:true}}},
@@ -317,7 +377,7 @@ async function send(text,scripted){
   if(sample&&!scripted){res=await ai(text)}
   else{await new Promise(r=>setTimeout(r,650+Math.min(900,text.length*12)));if(step==='inicio')addTrace('Lee el mensaje y entiende qué necesita el cliente');res=local(text)}
  }catch(e){if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='tools_unavailable'))sample=null;res=local(text)}
- typing(false);bubble(res.r,'out');if(res.ch)chips(res.ch);busy=false;
+ typing(false);if(res.img)res.img.forEach(c=>photoBubble(c));bubble(res.r,'out');if(res.ch)chips(res.ch);busy=false;
 }
 $('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';send(v)});
 
