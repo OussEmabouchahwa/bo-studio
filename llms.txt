@@ -40,6 +40,7 @@ Oussema Bouchahwa is a computer engineering student (IPSAS Sfax), full-stack dev
 
 - [Page en français](https://oussemabouchahwa.github.io/bo-studio/fr/): services, tarifs, projets et contact.
 - [Page in English](https://oussemabouchahwa.github.io/bo-studio/en/): services, prices, projects and contact.
+- [Página en español](https://oussemabouchahwa.github.io/bo-studio/es/): servicios, precios, proyectos y contacto. Oussema writes back in English, French or Arabic.
 
 ## Projects
 
@@ -47,6 +48,8 @@ Oussema Bouchahwa is a computer engineering student (IPSAS Sfax), full-stack dev
 - Doctor's office assistant (demo, no public link): a chat assistant built on Claude that books appointments in Derja, French or Arabic, sends the doctor a morning summary and urgent alerts. A web demo with example patients, not connected to WhatsApp.
 - Travel agency assistant (demo, no public link): built on Claude. It asks travellers about their trip, proposes a tour from the agency's catalogue with a first estimate, books a call with an advisor and follows up. A web demo with an example agency, not connected to WhatsApp, Instagram or Messenger. Travel agencies are invited to ask to see it with their own catalogue.
 - [Gmail AI Assistant](https://github.com/OussEmabouchahwa/Gmail-AI-Assistant): Apps Script and Gemini agent that sends a morning email digest on Telegram.
+- [Doctor app](https://github.com/OussEmabouchahwa/Production-Ready-Doctor-Consultant-App-UI-): doctor consultation app screens in Flutter, built from an open-source UI template.
+- Food delivery app (interface screens only, no public link).
 - [Marlow & Reed](https://e-comerce-ten-rust.vercel.app): footwear store.
 - [Weather bot](https://github.com/OussEmabouchahwa/weather_bot.py): scheduled forecast posted to Telegram.
 
