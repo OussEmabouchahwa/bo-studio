@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DJ Hako · Assistant mariages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100c);--ink:light-dark(#2b1a12,#f6ece6);--mut:light-dark(#7a6358,#bba79c);--line:light-dark(#efe4de,#3a2a22);--card:light-dark(#fbf6f3,#21170f);--acc:#9a6f00;--acc2:light-dark(#fbf0d2,#3d300c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(30px,4.2vw,46px)}
+.top h1 span{color:var(--acc)}
+.top p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;background:var(--acc2);font-size:14px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#22a35a}
+.note{font-size:13px;color:var(--mut);max-width:1240px;margin:10px auto 0}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:1240px;margin:0 auto;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.phone{border-radius:34px;background:#111;padding:10px;box-shadow:0 24px 60px -20px rgba(60,20,10,.45);position:sticky;top:12px}
+@media(max-width:860px){.phone{position:static;max-width:440px;margin:0 auto;width:100%}}
+.scr{border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,78vh);background:#efeae2}
+:root[data-theme=dark] .scr,.scr.dk{background:#0b141a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scr{background:#0b141a}}
+.wa-h{background:#075e54;color:#fff;display:flex;gap:10px;align-items:center;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wa-h b{display:block;font-size:16px}.wa-h small{opacity:.85;font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 10px 5px;border-radius:9px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;box-shadow:0 1px .5px rgba(0,0,0,.13);color:#111b21;animation:pop .18s ease-out}
+.m time{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.in{align-self:flex-end;background:#d9fdd3}.out{align-self:flex-start;background:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .in{background:#005c4b;color:#e9edef}:root:not([data-theme=light]) .out{background:#202c33;color:#e9edef}}
+:root[data-theme=dark] .in{background:#005c4b;color:#e9edef}:root[data-theme=dark] .out{background:#202c33;color:#e9edef}
+.typing{align-self:flex-start;background:#fff;color:#667781;font-size:13px;padding:7px 12px;border-radius:9px}
+@keyframes pop{from{transform:translateY(4px);opacity:0}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px 0}
+.chips button{flex:none;border:1px solid #c9d3d0;background:#fff;color:#075e54;border-radius:99px;padding:7px 12px;font-size:13.5px;min-height:36px}
+.bar{display:flex;gap:8px;padding:8px 10px 10px}
+.bar input{flex:1;border:0;border-radius:22px;padding:11px 16px;background:#fff;color:#111;font-size:16px;min-height:44px}
+.bar button{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;flex:none;display:grid;place-items:center}
+</style>
+<style>
+.side{display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.k b{display:block;font:700 clamp(24px,3vw,32px)/1 Outfit,sans-serif}
+.k span{font-size:13px;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+.box h2{font-size:22px}
+.hd{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.btn{border:0;border-radius:12px;background:var(--acc);color:#fff;padding:10px 16px;font-weight:600;min-height:44px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12.5px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+tr.new td{background:var(--acc2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--acc2);color:var(--acc);white-space:nowrap}
+.empty{color:var(--mut);font-size:14px;padding:12px 0}
+.alert{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff4d6;color:#5a4300;font-size:14px;font-weight:600}
+.mini{border:0;border-radius:9px;padding:7px 10px;font-weight:600;font-size:13px;min-height:36px;margin:2px 4px 2px 0}
+.ok{background:#1f9d55;color:#fff}.ko{background:transparent;border:1px solid var(--line)}
+.tag.p{background:#fff4d6;color:#8a6100}.tag.ok2{background:#dff5e7;color:#13723c}.tag.no{background:var(--line);color:var(--mut)}
+.own-chat{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.own-h{display:flex;gap:10px;align-items:center;background:#075e54;color:#fff;padding:10px 12px}.own-h small{opacity:.8;margin-left:auto;font-size:12px}
+.own-msgs{background:#efeae2;max-height:380px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.own-msgs .m{align-self:flex-start;max-width:92%}
+.own-bar{display:flex;gap:6px;padding:8px;background:#f0f2f5;align-items:center}
+.own-bar input{flex:1;border:0;border-radius:20px;padding:10px 14px;background:#fff;color:#111;font-size:16px;min-height:42px}
+.own-bar button{width:42px;height:42px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center;flex:none}
+.clip{width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:none;border-radius:50%}
+.own-msgs .m.in{align-self:flex-end;max-width:85%}
+.m img{display:block;width:100%;max-width:230px;border-radius:6px;margin-bottom:5px;background:#fff}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;display:block;background:#fff;border:1px solid var(--line)}
+.ph{display:grid;gap:4px;justify-items:start}.ph label{font-size:12px;color:var(--acc);cursor:pointer;font-weight:600}
+.carta td{vertical-align:middle}.x{border:0;background:transparent;font-size:20px;color:var(--mut);width:40px;height:40px;border-radius:10px}
+.sw{width:22px;height:22px;accent-color:var(--acc)}
+.own-empty{color:#667781;font-size:13.5px;text-align:center;padding:16px 8px}
+.m.own{background:#fff7d6!important;color:#3d2e00!important}
+.trace{display:grid;gap:6px;font-size:14px;margin:0;padding:0;list-style:none}
+.trace li{display:flex;gap:10px;align-items:flex-start}
+.trace li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:8px;flex:none}
+.carta input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px;min-height:40px}
+.carta td{padding:6px 6px}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+
+<style>
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 36px;color:var(--mut);font-size:13px}
+.av{font-size:20px}
+</style>
+<header class="band" style="padding-bottom:8px">
+  <div class="top">
+    <div>
+      <h1>DJ Hako <span>·</span> votre assistant Instagram &amp; WhatsApp</h1>
+      <p>Il répond aux futurs mariés à toute heure, vérifie si la date est libre, présente vos formules et récupère toutes les infos du mariage pour le devis. Vous, vous gardez la main sur les prix et les décisions.</p>
+    </div>
+    <div class="badge"><span class="dot"></span>Assistant actif</div>
+  </div>
+  <p class="note">Démo préparée par BO Studio pour DJ Hako. Les formules, les dates réservées et les options sont des exemples : vous les remplacez par les vôtres dans le panneau à droite (ou en écrivant à l'assistant).</p>
+</header>
+
+<main class="band" style="padding-top:12px">
+<div class="grid">
+  <section aria-label="Conversation client">
+    <div class="phone"><div class="scr">
+      <div class="wa-h">
+        <div class="av">🎧</div>
+        <div><b>DJ Hako · Mariages</b><small id="st">en ligne · répond tout de suite</small></div>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="bar" id="f"><input id="q" autocomplete="off" placeholder="Écrivez comme un futur marié…" aria-label="Message"><button aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>
+    </div></div>
+  </section>
+
+  <section class="side" aria-label="Panneau de DJ Hako">
+    <div class="kpis">
+      <div class="k"><b id="k1">0</b><span>messages répondus</span></div>
+      <div class="k"><b id="k2">0</b><span>demandes de devis</span></div>
+      <div class="k"><b id="k3">0</b><span>dates demandées</span></div>
+      <div class="k"><b>24/7</b><span>même pendant vos soirées</span></div>
+    </div>
+
+    <div class="box">
+      <div class="hd"><h2>Ce que fait l'assistant</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="play" type="button">▶ Demande de mariage</button><button class="btn g" id="play2" type="button">▶ Date déjà prise</button><button class="btn g" id="play3" type="button">▶ Négociation de prix</button></div></div>
+      <ul class="trace" id="trace"><li>Écrivez dans le téléphone comme un futur marié, ou lancez un exemple.</li></ul>
+    </div>
+
+    <div class="box">
+      <div class="hd"><h2>Votre WhatsApp perso</h2><button class="btn" id="resumen" type="button">Résumé du jour</button></div>
+      <p class="small" style="margin:-4px 0 10px">L'assistant vous prévient à chaque nouvelle demande, et vous passe la main dès qu'il faut une décision (prix, demande spéciale). Chaque soir, il vous envoie le résumé.</p>
+      <div class="own-chat"><div class="own-h"><span class="av" style="width:30px;height:30px">🎧</span><b>Assistant DJ Hako</b><small>rien que pour vous</small></div><div class="own-msgs" id="own"><div class="own-empty">Vos alertes arrivent ici. Lancez un exemple ou écrivez depuis le téléphone.</div></div><form class="own-bar" id="of"><input id="oq" autocomplete="off" placeholder="Ex. : « bloque 20/06/2027 » ou « libère 13/06/2027 »" aria-label="Message à l'assistant"><button aria-label="Envoyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form></div>
+    </div>
+
+    <div class="box">
+      <div class="hd"><h2>Demandes de devis</h2><button class="btn g" id="copy" type="button">Copier pour Google Sheets</button></div>
+      <p class="small" style="margin:-4px 0 10px">Chaque demande arrive complète : date, lieu, invités, style, options. Il ne vous reste qu'à envoyer le devis.</p>
+      <div class="scroll"><table class="stack" id="orders"><thead><tr><th>Date</th><th>Couple</th><th>Lieu</th><th>Invités</th><th>Style</th><th>Formule / options</th><th>Statut</th></tr></thead><tbody></tbody></table></div>
+      <div class="empty" id="noorders">Pas encore de demande. Faites-en une depuis le téléphone.</div>
+    </div>
+
+    <div class="box carta">
+      <div class="hd"><h2>Votre agenda</h2><span class="tag">Dates d'exemple</span></div>
+      <p class="small" style="margin:-4px 0 10px">Les dates déjà réservées. L'assistant ne promet jamais une date prise. Ajoutez-en ici ou écrivez « bloque 20/06/2027 » à l'assistant.</p>
+      <div id="agenda" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <form id="af" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input type="date" id="ad" aria-label="Date à bloquer" style="max-width:220px"><button class="btn g" type="submit">+ Bloquer la date</button></form>
+    </div>
+
+    <div class="box carta">
+      <div class="hd"><h2>Vos formules</h2><span class="tag">Exemples à remplacer</span></div>
+      <p class="small" style="margin:-4px 0 10px">L'assistant présente ces formules aux couples. Le prix reste « sur devis » tant que vous n'en mettez pas.</p>
+      <div class="scroll"><table id="carta"><thead><tr><th>Formule</th><th>Contenu</th><th>Prix</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button class="btn g" id="addp" type="button" style="margin-top:12px">+ Ajouter une formule</button>
+      <p class="small" style="margin:12px 0 0">Options : <span id="opts"></span> · Zone : Lyon, Rhône-Alpes et au-delà · 📞 06 59 48 52 64</p>
+    </div>
+  </section>
+</div>
+</main>
+<footer>BO Studio · Oussema Bouchahwa · oussemabouchahwa.github.io/bo-studio</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const fmt=d=>`${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const load=(k,v)=>{try{const x=JSON.parse(localStorage.getItem(k));return x??v}catch{return v}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+let FORM=load('hako-form',[
+ {n:'Essentielle',c:'DJ + sono pour la soirée dansante',p:''},
+ {n:'Prestige',c:'DJ + sono + jeux de lumière + fumée lourde pour l\'ouverture de bal',p:''},
+ {n:'Référence',c:'Prestige + entrée des mariés + violon ou percussions',p:''}]);
+const OPTS=['fumée lourde','jeux de lumière','violon','percussions','entrée des mariés','voiture de prestige (partenaire)'];
+let BOOK=load('hako-book',['2027-06-12','2027-06-13','2027-06-19','2027-07-03','2027-07-10','2027-08-14']);
+let LEADS=[];let K={m:0,d:0,q:0};
+let S={lead:{},ask:null,stage:'start'};
+
+function renderAgenda(){BOOK.sort();$('#agenda').innerHTML=BOOK.map(k=>`<span class="tag" style="font-size:13px;padding:6px 10px">${esc(fmt(fromKey(k)))} <button type="button" data-k="${k}" aria-label="Libérer" style="border:0;background:none;color:inherit;cursor:pointer">×</button></span>`).join('');save('hako-book',BOOK)}
+$('#agenda').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){BOOK=BOOK.filter(x=>x!==k);renderAgenda()}});
+$('#af').addEventListener('submit',e=>{e.preventDefault();const v=$('#ad').value;if(v&&!BOOK.includes(v)){BOOK.push(v);renderAgenda()}});
+function renderForm(){$('#carta tbody').innerHTML=FORM.map((f,i)=>`<tr><td><input data-i="${i}" data-f="n" value="${esc(f.n)}" aria-label="Nom"></td><td><input data-i="${i}" data-f="c" value="${esc(f.c)}" aria-label="Contenu"></td><td style="width:120px"><input data-i="${i}" data-f="p" value="${esc(f.p)}" placeholder="sur devis" aria-label="Prix"></td><td><button class="x" data-del="${i}" aria-label="Supprimer">×</button></td></tr>`).join('');$('#opts').textContent=OPTS.join(', ');save('hako-form',FORM)}
+$('#carta').addEventListener('input',e=>{const t=e.target;if(t.dataset.f){FORM[t.dataset.i][t.dataset.f]=t.value;save('hako-form',FORM)}});
+$('#carta').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){FORM.splice(+d,1);renderForm()}});
+$('#addp').onclick=()=>{FORM.push({n:'Nouvelle formule',c:'',p:''});renderForm()};
+
+function kp(){$('#k1').textContent=K.m;$('#k2').textContent=K.q;$('#k3').textContent=K.d}
+function addTrace(t){const ul=$('#trace');if(ul.dataset.s!=='1'){ul.innerHTML='';ul.dataset.s='1'}const li=document.createElement('li');li.textContent=hhmm()+' · '+t;ul.prepend(li);while(ul.children.length>7)ul.lastChild.remove()}
+function bubble(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;const t=document.createElement('time');t.textContent=hhmm()+(who==='in'?' ✓✓':'');d.append(t);$('#msgs').append(d);$('#msgs').scrollTop=1e6}
+function typing(on){let t=$('#typ');if(on&&!t){t=document.createElement('div');t.id='typ';t.className='typing';t.textContent='écrit…';$('#msgs').append(t);$('#msgs').scrollTop=1e6;$('#st').textContent='écrit…'}if(!on&&t){t.remove();$('#st').textContent='en ligne · répond tout de suite'}}
+function chips(l){$('#chips').innerHTML=l.map(c=>`<button type="button">${esc(c)}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
+function owner(txt,who){const box=$('#own');const e=box.querySelector('.own-empty');if(e)e.remove();const d=document.createElement('div');d.className='m '+(who||'out');d.textContent=txt;const t=document.createElement('time');t.textContent=hhmm();d.append(t);box.append(d);box.scrollTop=1e6}
+
+function parseDate(t){t=t.toLowerCase();let m=t.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/);
+ const now=new Date();let d=null;
+ if(m){let y=m[3]?+m[3]:null;if(y&&y<100)y+=2000;d=new Date(y||now.getFullYear(),+m[2]-1,+m[1]);if(!m[3]&&d<now)d.setFullYear(d.getFullYear()+1)}
+ else{m=t.match(/(\d{1,2})(?:er)?\s+(janv|f[ée]v|mars|avr|mai|juin|juil|ao[uû]|sept|oct|nov|d[ée]c)[a-zéû]*\.?(?:\s+(\d{4}))?/);
+  if(m){const idx=['janv','fév','mars','avr','mai','juin','juil','aoû','sept','oct','nov','déc'].findIndex(p=>m[2].replace('fev','fév').replace('aou','aoû').replace('dec','déc').startsWith(p));d=new Date(m[3]?+m[3]:now.getFullYear(),idx,+m[1]);if(!m[3]&&d<now)d.setFullYear(d.getFullYear()+1)}}
+ return d&&!isNaN(d)?d:null}
+const STY=[['mixte','mixte'],['oriental','oriental'],['tunisien','oriental (tunisien)'],['algérien','oriental (algérien)'],['algerien','oriental (algérien)'],['marocain','oriental (marocain)'],['occidental','occidental'],['français','occidental'],['africain','africain'],['turc','turc']];
+function parseInfo(t,L){const l=t.toLowerCase();
+ const inv=l.match(/(\d{2,4})\s*(invit|pers|convives|monde)/);if(inv)L.inv=+inv[1];
+ for(const [k,v] of STY)if(l.includes(k)){L.style=v;break}
+ const lieu=t.match(/(?:à|a|au|salle|domaine|château|chateau)\s+([A-ZÉÈ][\wÀ-ÿ' -]{2,40})/);if(lieu&&!/^(Hako|DJ)/.test(lieu[1]))L.lieu=lieu[1].trim().replace(/\s+(avec|pour|le|la|et)\b.*$/i,'');
+ const f=FORM.find(f=>l.includes(f.n.toLowerCase()));if(f)L.formule=f.n;
+ const o=OPTS.filter(o=>l.includes(o.split(' ')[0].replace('fumée','fum')))||[];if(o.length)L.opts=[...new Set([...(L.opts||[]),...o])];
+ const tel=t.match(/(?:\+33\s?|0)[67](?:[\s.]?\d{2}){4}/);if(tel)L.tel=tel[0];
+ const nm=t.match(/(?:je m'appelle|c'est|moi c'est|nous sommes)\s+([A-ZÉ][a-zà-ÿ]+(?:\s*(?:et|&)\s*[A-ZÉ][a-zà-ÿ]+)?)/);if(nm)L.nom=nm[1]}
+function formTxt(){return FORM.map(f=>`• ${f.n} : ${f.c}${f.p?` (à partir de ${f.p} €)`:''}`).join('\n')}
+function nearFree(d){const out=[];for(const o of [-1,1,-7,7]){const x=new Date(d);x.setDate(x.getDate()+o);if(!BOOK.includes(key(x))&&[5,6,0].includes(x.getDay()))out.push(fmt(x))}return out.slice(0,2)}
+
+function nextAsk(L){
+ if(!L.date)return['date',"Pour commencer, c'est pour quelle date, le mariage ? 📅"];
+ if(!L.lieu)return['lieu','Et ça se passe où (ville ou salle) ?'];
+ if(!L.inv)return['inv','Vous attendez combien d\'invités à peu près ?'];
+ if(!L.style)return['style','Plutôt quel style de soirée : oriental, occidental ou mixte ?'];
+ if(!L.formule&&!L.opts)return['formule',"Voici les formules de DJ Hako :\n"+formTxt()+"\n\nLaquelle vous tente ? Vous pouvez aussi ajouter des options : "+OPTS.join(', ')+'.'];
+ if(!L.nom)return['nom','Parfait ! À quel nom je note la demande ?'];
+ if(!L.tel)return['tel','Et un numéro où DJ Hako peut vous rappeler pour le devis ?'];
+ return[null,null]}
+
+function local(text){const l=text.toLowerCase();const L=S.lead;
+ if(/moins cher|réduc|reduc|remise|n[ée]goc|trop cher|geste|budget serr|dernier prix/.test(l)){
+  owner(`⚠️ Négociation de prix\n${L.nom||'Un couple'}${L.date?' · '+fmt(L.date):''} demande un geste sur le prix :\n« ${text} »\nC'est à vous de décider, je n'ai rien promis.`);addTrace('Négociation : transmise à DJ Hako, rien promis');
+  return"Je comprends tout à fait 🙏 Les tarifs, c'est DJ Hako qui les fixe lui-même selon la date et les options. Je lui transmets votre message tout de suite, il revient vers vous personnellement."}
+ if(/voiture/.test(l)){if(!(L.opts||[]).includes(OPTS[5]))L.opts=[...(L.opts||[]),OPTS[5]];addTrace('Option voiture de prestige notée');return"Oui ! DJ Hako travaille avec un partenaire pour la voiture de prestige des mariés 🚘 Je l'ajoute à votre demande.\n\n"+(nextAsk(L)[1]||'')}
+ const before={...L};const d=parseDate(text);
+ if(d){K.d++;addTrace('Vérifie l\'agenda pour le '+fmt(d));
+  if(BOOK.includes(key(d))){const alt=nearFree(d);owner(`📅 Date déjà prise demandée : ${fmt(d)}${alt.length?'\nJ\'ai proposé : '+alt.join(' ou '):''}`);addTrace('Date prise : propose d\'autres dates');
+   return`Ah, le ${fmt(d)} DJ Hako est malheureusement déjà réservé 😔${alt.length?`\nPar contre il est encore libre le ${alt.join(' ou le ')}. Ça pourrait vous convenir ?`:'\nVous avez une autre date en tête ?'}`}
+  L.date=d}
+ parseInfo(text,L);
+ const tx=text.trim();
+ if(S.ask==='lieu'&&!d&&tx.length>1&&!/^\d+$/.test(tx))L.lieu=tx.replace(/^(c'est |ça se passe |a |à |au )/i,'').slice(0,50);
+ if(S.ask==='inv'&&!L.inv){const n=tx.match(/\d{2,4}/);if(n)L.inv=+n[0]}
+ if(S.ask==='style'&&!L.style&&tx.length>1)L.style=tx.slice(0,30);
+ if(S.ask==='formule'&&!L.formule&&!L.opts){L.formule=/non|aucune|sais pas|pas encore|conseil/.test(l)?'à conseiller':tx.slice(0,40)}
+ if(S.ask==='nom'&&!L.nom&&tx.length>1&&!/\d{6}/.test(tx))L.nom=tx.slice(0,40);
+ if(S.ask==='tel'&&!L.tel){const t2=tx.replace(/[^\d+]/g,'');if(t2.length>=9)L.tel=tx}
+ if(/formule|tarif|prix|combien|pack|devis/.test(l)&&!L.formule){const [a,q]=nextAsk(L);return"Voici les formules de DJ Hako :\n"+formTxt()+"\n\nLe prix exact dépend de la date, du lieu et des options : je prends vos infos et DJ Hako vous envoie un devis personnalisé."+(a&&a!=='formule'?'\n\n'+q:'')}
+ if(/^(bonjour|salut|bonsoir|hello|coucou|slt|cc)\b/.test(l)&&!L.date)return"Bonjour et merci pour votre message ! 😊 Je suis l'assistant de DJ Hako. Je peux vérifier si votre date est libre et préparer votre demande de devis en 2 minutes.\n\nC'est pour quelle date, le mariage ?";
+ const changed=JSON.stringify(before)!==JSON.stringify(L);
+ const [a,q]=nextAsk(L);
+ if(!a){return register()}
+ let pre='';
+ if(d&&!before.date)pre=`Bonne nouvelle, le ${fmt(d)} est encore libre pour le moment 🎉\n`;
+ else if(changed)pre='C\'est noté 👍\n';
+ else if(S.ask&&S.ask!=='date'){
+  if(S.ask==='lieu'&&text.trim().length>1){L.lieu=text.trim().slice(0,40);return(nextAsk(L)[1]?'Noté 👍\n'+nextAsk(L)[1]:register())}
+  if(S.ask==='nom'&&text.trim().length>1){L.nom=text.trim().slice(0,40);return(nextAsk(L)[1]?nextAsk(L)[1]:register())}
+  if(S.ask==='formule'&&/non|aucune|je sais pas|pas encore|conseil/.test(l)){L.formule='à conseiller';return nextAsk(L)[1]||register()}
+  owner(`💬 Question à laquelle je ne sais pas répondre :\n« ${text} »`);addTrace('Question inconnue : transmise à DJ Hako');
+  return"Bonne question ! Je préfère que DJ Hako vous réponde lui-même là-dessus, je lui transmets 🙏\n\n"+q}
+ return pre+q}
+
+function register(){const L=S.lead;const o={date:fmt(L.date),nom:L.nom,lieu:L.lieu,inv:L.inv,style:L.style,form:[L.formule,...(L.opts||[])].filter(Boolean).join(' + ')||'à conseiller',tel:L.tel,st:'Devis à envoyer'};
+ LEADS.unshift(o);K.q++;renderLeads();addTrace('Demande de devis complète, envoyée à DJ Hako');
+ owner(`🎉 Nouvelle demande de mariage\n📅 ${o.date} (date libre)\n👰🤵 ${o.nom} · ${o.tel}\n📍 ${o.lieu} · ${o.inv} invités\n🎶 ${o.style}\n✨ ${o.form}\n\nIl ne reste qu'à envoyer le devis.`);
+ S={lead:{},ask:null,stage:'done'};
+ return`Merci ${o.nom} ! 🙏 J'ai tout noté :\n📅 ${o.date}\n📍 ${o.lieu} · ${o.inv} invités\n🎶 ${o.style}\n✨ ${o.form}\n\nDJ Hako vous recontacte très vite au ${o.tel} avec votre devis personnalisé. À très bientôt ! 🎧`}
+function renderLeads(){$('#noorders').hidden=LEADS.length>0;$('#orders tbody').innerHTML=LEADS.map((o,i)=>`<tr class="${i===0?'new':''}"><td data-l="Date">${esc(o.date)}</td><td data-l="Couple">${esc(o.nom)}<br><span class="small">${esc(o.tel)}</span></td><td data-l="Lieu">${esc(o.lieu)}</td><td data-l="Invités">${esc(o.inv)}</td><td data-l="Style">${esc(o.style)}</td><td data-l="Formule">${esc(o.form)}</td><td data-l="Statut"><span class="tag p">${esc(o.st)}</span></td></tr>`).join('')}
+$('#copy').onclick=()=>{const t=LEADS.map(o=>[o.date,o.nom,o.tel,o.lieu,o.inv,o.style,o.form,o.st].join('\t')).join('\n');navigator.clipboard?.writeText(t).then(()=>{$('#copy').textContent='Copié ✓';setTimeout(()=>$('#copy').textContent='Copier pour Google Sheets',1500)}).catch(()=>{})};
+
+let busy=false;
+async function send(text,scripted){if(busy&&!scripted)return;text=text.trim();if(!text)return;bubble(text,'in');K.m++;kp();chips([]);typing(true);
+ await new Promise(r=>setTimeout(r,700+Math.random()*500));
+ const r=local(text);S.ask=nextAsk(S.lead)[0];typing(false);bubble(r,'out');kp();
+ const a=S.ask;chips(a==='date'?['Le 20 juin 2027','Le 13/06/2027']:a==='style'?['Oriental','Mixte','Occidental']:a==='formule'?['Prestige + fumée lourde','Référence avec violon','Je ne sais pas encore']:a==='inv'?['150 invités','250 invités']:S.stage==='done'?['Bonjour, vous êtes dispo le 4 septembre 2027 ?','Vous pouvez faire moins cher ?']:[])}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';send(v)});
+
+async function script(lines){if(busy)return;busy=true;$('#msgs').innerHTML='';S={lead:{},ask:null,stage:'start'};for(const l of lines){await send(l,true);await new Promise(r=>setTimeout(r,900))}busy=false}
+$('#play').onclick=()=>script(['Bonjour ! On se marie le 26 juin 2027, vous êtes disponible ?','Salle Le Domaine des Saules à Lyon','Environ 220 invités','Mixte, oriental et occidental','Prestige avec fumée lourde et violon','Sarah et Karim','06 12 34 56 78']);
+$('#play2').onclick=()=>script(['Bonsoir, vous êtes libre le 13/06/2027 ?']);
+$('#play3').onclick=()=>script(['Bonjour, on a eu votre devis, vous pouvez faire moins cher ? Notre budget est serré']);
+
+$('#of').addEventListener('submit',e=>{e.preventDefault();const v=$('#oq').value.trim();$('#oq').value='';if(!v)return;owner(v,'in');const l=v.toLowerCase();const d=parseDate(v);
+ if(/bloque|r[ée]serv/.test(l)&&d){if(!BOOK.includes(key(d)))BOOK.push(key(d));renderAgenda();owner(`C'est fait ✅ Le ${fmt(d)} est bloqué, je ne le proposerai plus.`);addTrace('Agenda mis à jour par DJ Hako')}
+ else if(/lib[èe]re|annul/.test(l)&&d){BOOK=BOOK.filter(x=>x!==key(d));renderAgenda();owner(`C'est fait ✅ Le ${fmt(d)} est de nouveau disponible.`)}
+ else if(/r[ée]sum/.test(l))resume();
+ else{const m=v.match(/(?:prix|tarif)\s+(\w+)\s+(\d+)/i);const f=m&&FORM.find(f=>f.n.toLowerCase().startsWith(m[1].toLowerCase()));if(f){f.p=m[2];renderForm();owner(`C'est noté ✅ La formule ${f.n} est maintenant à partir de ${m[2]} €.`)}else owner('Je peux : « bloque 20/06/2027 », « libère 13/06/2027 », « prix prestige 1500 », « résumé ».')}});
+function resume(){owner(`📊 Résumé du jour\n💬 ${K.m} messages répondus\n📅 ${K.d} dates vérifiées\n💍 ${K.q} demande(s) de devis complète(s)${LEADS.length?'\n\n'+LEADS.slice(0,3).map(o=>`• ${o.date} · ${o.nom} · ${o.inv} invités`).join('\n'):''}\n\nBonne soirée DJ Hako 🎧`);addTrace('Résumé du jour envoyé')}
+$('#resumen').onclick=resume;
+
+renderAgenda();renderForm();renderLeads();kp();
+bubble('Bonjour ! On se marie l\'été prochain, vous faites quoi comme formules ?','in');K.m++;
+bubble("Bonjour et félicitations ! 🎉 Je suis l'assistant de DJ Hako.\n\nVoici ses formules :\n"+formTxt()+"\n\nC'est pour quelle date ? Je vérifie tout de suite si DJ Hako est libre 📅",'out');kp();
+chips(['Le 26 juin 2027','Le 13/06/2027','Vous faites la voiture des mariés ?']);
+}
+</script>
+
+</body>
+</html>
